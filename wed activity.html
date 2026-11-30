@@ -1,0 +1,1353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Future of Innovation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080b18;
+    --card: #12182c;
+    --purple: #a78bfa;
+    --white: #ffffff;
+    --muted: #a6a8ba;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 84%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    text-align: center;
+    padding: 11px;
+    background: linear-gradient(90deg,#5424a5,#8b5cf6);
+    font-size: 13px;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,24,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #252940;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #c6c7d4;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.nav-button {
+    background: var(--purple);
+    color: #151024;
+    padding: 12px 23px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    right: -100px;
+    top: 20px;
+    background: #7139d8;
+    filter: blur(170px);
+    opacity: .22;
+}
+
+.hero-content {
+    width: 58%;
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid #7654b6;
+    padding: 10px 18px;
+    border-radius: 30px;
+    color: #c4b5fd;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(45px,6vw,78px);
+    line-height: 1.08;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg,#a78bfa,#ecb7ff);
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 540px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 26px;
+    border-radius: 9px;
+    display: inline-block;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: linear-gradient(120deg,#7c3aed,#c084fc);
+}
+
+.btn-outline {
+    border: 1px solid #77758c;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #8b5cf655;
+}
+
+/* HERO ART */
+
+.hero-art {
+    width: 42%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 450px;
+}
+
+.orbit {
+    width: 310px;
+    height: 310px;
+    border: 1px solid #8055d8;
+    border-radius: 50%;
+    position: absolute;
+    animation: rotate 12s linear infinite;
+}
+
+.orbit::after {
+    content: "✦";
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    font-size: 28px;
+    color: #d8b4fe;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.cube {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(135deg,#5424a5,#c084fc);
+    border-radius: 35px;
+    display: grid;
+    place-items: center;
+    font-size: 85px;
+    box-shadow: 0 0 90px #8b5cf666;
+    transform: rotate(-12deg);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-20px) rotate(-12deg); }
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    background: #12182c;
+    border: 1px solid #292e4c;
+    border-radius: 20px;
+    padding: 35px 20px;
+    margin-bottom: 110px;
+    text-align: center;
+}
+
+.stat h2 {
+    font-size: 37px;
+    color: var(--purple);
+}
+
+.stat p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* COMMON SECTION */
+
+section:not(.hero) {
+    scroll-margin-top: 90px;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading span {
+    color: var(--purple);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px,4vw,43px);
+    margin-top: 14px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-visual {
+    min-height: 360px;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 30% 30%,#8b5cf6,transparent 35%),
+        linear-gradient(135deg,#171d38,#28204b);
+    display: grid;
+    place-items: center;
+    font-size: 110px;
+    border: 1px solid #44336d;
+}
+
+.about-content h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.about-list {
+    list-style: none;
+    line-height: 2.5;
+    color: #d8c9ff;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: linear-gradient(145deg,#171d35,#101426);
+    border: 1px solid #292e4c;
+    border-radius: 18px;
+    padding: 35px 28px;
+    transition: .4s;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--purple);
+    background: #1c2040;
+}
+
+.service-icon {
+    font-size: 38px;
+    margin-bottom: 22px;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.service-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* WHY US */
+
+.why-section {
+    background: #101428;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.why-card {
+    padding: 30px;
+    border-left: 3px solid #a78bfa;
+    background: #171d35;
+    border-radius: 5px 15px 15px 5px;
+}
+
+.why-card h3 {
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* PROCESS */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.process-card {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.process-number {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#7c3aed,#c084fc);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    margin: 0 auto 20px;
+    font-weight: bold;
+}
+
+.process-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: #141a30;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #292e4c;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+}
+
+.project-art {
+    height: 190px;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+}
+
+.art-one { background: linear-gradient(135deg,#35205f,#8b5cf6); }
+.art-two { background: linear-gradient(135deg,#123b54,#3b82f6); }
+.art-three { background: linear-gradient(135deg,#4b244b,#ec4899); }
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info p {
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+/* TESTIMONIALS */
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.review {
+    background: #151b30;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #292e4c;
+}
+
+.stars {
+    color: #fbbf24;
+    margin-bottom: 20px;
+}
+
+.review p {
+    color: #c3c5d3;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.review h4 {
+    color: #c4b5fd;
+}
+
+/* PRICING */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.price-card {
+    padding: 35px 28px;
+    background: #151b30;
+    border: 1px solid #292e4c;
+    border-radius: 20px;
+}
+
+.price-card.featured {
+    border: 2px solid #a78bfa;
+    transform: scale(1.03);
+}
+
+.price-card h3 {
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 38px;
+    color: var(--purple);
+    font-weight: bold;
+}
+
+.price-card ul {
+    list-style: none;
+    color: var(--muted);
+    line-height: 2.7;
+    margin: 25px 0;
+}
+
+/* FAQ */
+
+.faq-box {
+    max-width: 800px;
+    margin: auto;
+}
+
+.faq-item {
+    background: #151b30;
+    border: 1px solid #292e4c;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 22px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 22px 22px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    background: linear-gradient(120deg,#351c69,#7139b9);
+    border-radius: 25px;
+    padding: 55px 25px;
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.newsletter h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.newsletter p {
+    color: #e2d5ff;
+    margin-bottom: 25px;
+}
+
+.newsletter form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.newsletter input {
+    padding: 15px;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    width: 280px;
+    max-width: 100%;
+}
+
+.newsletter button {
+    padding: 15px 25px;
+    background: #fff;
+    color: #5424a5;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050711;
+    border-top: 1px solid #252940;
+    padding: 60px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 45px;
+}
+
+.footer-grid p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.footer-grid h3 {
+    margin-bottom: 18px;
+}
+
+.footer-grid ul {
+    list-style: none;
+}
+
+.footer-grid li {
+    color: var(--muted);
+    margin: 13px 0;
+    font-size: 14px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #252940;
+    padding-top: 22px;
+    text-align: center;
+    color: #888ba0;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .services-grid,
+    .projects-grid,
+    .testimonial-grid,
+    .pricing-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px) {
+    .container {
+        width: 90%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #101428;
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 75px 0;
+    }
+
+    .hero-content,
+    .hero-art {
+        width: 100%;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-art {
+        height: 350px;
+    }
+
+    .orbit {
+        width: 250px;
+        height: 250px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+
+    .about-grid,
+    .services-grid,
+    .why-grid,
+    .process-grid,
+    .projects-grid,
+    .testimonial-grid,
+    .pricing-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .price-card.featured {
+        transform: none;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+    ✨ Welcome to NEXORA — Turning bold ideas into digital reality!
+</div>
+
+<header>
+    <div class="container navbar">
+
+        <div class="logo">NEXORA.</div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="nav-button">Get Started ↗</a>
+
+        <div class="menu-toggle" id="menuToggle">☰</div>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container" style="display:flex;align-items:center;gap:30px;">
+
+    <div class="hero-content">
+
+        <span class="tag">✦ INNOVATION BEGINS HERE</span>
+
+        <h1>
+            Think Bigger.<br>
+            Build <span class="gradient-text">Smarter.</span>
+        </h1>
+
+        <p>
+            We transform ambitious ideas into powerful digital
+            experiences. Discover new opportunities, explore
+            technology and create something extraordinary.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#services" class="btn btn-primary">
+                Explore Services →
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                Our Story
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-art">
+        <div class="orbit"></div>
+        <div class="cube">✧</div>
+    </div>
+
+</div>
+</section>
+
+<!-- STATS -->
+
+<div class="container">
+<section class="stats">
+
+    <div class="stat">
+        <h2>120+</h2>
+        <p>Projects Created</p>
+    </div>
+
+    <div class="stat">
+        <h2>45+</h2>
+        <p>Startup Partners</p>
+    </div>
+
+    <div class="stat">
+        <h2>98%</h2>
+        <p>Client Satisfaction</p>
+    </div>
+
+    <div class="stat">
+        <h2>12+</h2>
+        <p>Countries Reached</p>
+    </div>
+
+</section>
+</div>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+<div class="container">
+
+    <div class="about-grid">
+
+        <div class="about-visual">
+            🚀
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-label">WHO WE ARE</span>
+
+            <h2>We Build Tomorrow, Today.</h2>
+
+            <p>
+                NEXORA is a creative digital startup focused on
+                innovation, technology and business growth.
+                We believe every great achievement begins with
+                a simple idea and the courage to build it.
+            </p>
+
+            <p>
+                Our mission is to make digital transformation
+                accessible, creative and meaningful.
+            </p>
+
+            <ul class="about-list">
+                <li>✦ Creative thinking and innovation</li>
+                <li>✦ Modern technology solutions</li>
+                <li>✦ Customer-focused experiences</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+<div class="container">
+
+    <div class="section-heading">
+        <span>OUR EXPERTISE</span>
+        <h2>Solutions That Move You Forward</h2>
+        <p>Everything you need to turn your ideas into reality.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🚀</div>
+            <h3>Startup Development</h3>
+            <p>Transform business ideas into practical digital products and services.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>UI / UX Design</h3>
+            <p>Create beautiful, simple and user-friendly digital experiences.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Explore smart technology and AI-powered business solutions.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>Build responsive and modern websites for growing businesses.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📈</div>
+            <h3>Digital Marketing</h3>
+            <p>Improve online visibility and connect with the right audience.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">☁️</div>
+            <h3>Cloud Solutions</h3>
+            <p>Support modern businesses with flexible digital infrastructure.</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="section why-section">
+<div class="container">
+
+    <div class="section-heading">
+        <span>WHY NEXORA</span>
+        <h2>Different By Design.</h2>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <h3>01. Fresh Thinking</h3>
+            <p>We approach challenges with creativity and new perspectives.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>02. Smart Technology</h3>
+            <p>We use modern tools to create useful digital solutions.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>03. Future Focused</h3>
+            <p>We build flexible experiences designed for tomorrow.</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="section">
+<div class="container">
+
+    <div class="section-heading">
+        <span>OUR WORKFLOW</span>
+        <h2>How We Make It Happen</h2>
+    </div>
+
+    <div class="process-grid">
+
+        <div class="process-card">
+            <div class="process-number">01</div>
+            <h3>Discover</h3>
+            <p>Understand your vision, goals and requirements.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">02</div>
+            <h3>Plan</h3>
+            <p>Create a clear strategy and development roadmap.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">03</div>
+            <h3>Create</h3>
+            <p>Turn creative concepts into real digital products.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">04</div>
+            <h3>Launch</h3>
+            <p>Deliver the solution and continue improving it.</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section" id="projects">
+<div class="container">
+
+    <div class="section-heading">
+        <span>OUR CREATIONS</span>
+        <h2>Ideas We've Brought to Life</h2>
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <div class="project-art art-one">📱</div>
+            <div class="project-info">
+                <h3>Nova App</h3>
+                <p>A concept for a modern digital productivity application.</p>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-art art-two">💻</div>
+            <div class="project-info">
+                <h3>BlueWave Tech</h3>
+                <p>A clean digital platform concept for technology services.</p>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-art art-three">🎨</div>
+            <div class="project-info">
+                <h3>Creative Studio</h3>
+                <p>A vibrant online identity concept for creative professionals.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="section why-section">
+<div class="container">
+
+    <div class="section-heading">
+        <span>COMMUNITY VOICES</span>
+        <h2>What People Say</h2>
+    </div>
+
+    <div class="testimonial-grid">
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"A creative approach to solving modern digital challenges."</p>
+            <h4>Alex Morgan</h4>
+            <small>Startup Founder</small>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"The design ideas and technology concepts are impressive."</p>
+            <h4>Sarah Wilson</h4>
+            <small>Creative Director</small>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"A fresh perspective on building a digital business."</p>
+            <h4>David Thomas</h4>
+            <small>Business Consultant</small>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- PRICING -->
+
+<section class="section" id="pricing">
+<div class="container">
+
+    <div class="section-heading">
+        <span>OUR PLANS</span>
+        <h2>Choose Your Starting Point</h2>
+        <p>Sample pricing plans for this demonstration website.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+        <div class="price-card">
+            <h3>Starter</h3>
+            <div class="price">₹999</div>
+            <p>For small ideas and new projects.</p>
+            <ul>
+                <li>✓ Basic website concept</li>
+                <li>✓ Simple UI design</li>
+                <li>✓ Basic support</li>
+                <li>✓ One project</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Get Started</a>
+        </div>
+
+        <div class="price-card featured">
+            <h3>Professional</h3>
+            <div class="price">₹2,499</div>
+            <p>For growing digital businesses.</p>
+            <ul>
+                <li>✓ Advanced website concept</li>
+                <li>✓ Responsive design</li>
+                <li>✓ Priority support</li>
+                <li>✓ Three projects</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Choose Plan</a>
+        </div>
+
+        <div class="price-card">
+            <h3>Enterprise</h3>
+            <div class="price">Custom</div>
+            <p>For ambitious business projects.</p>
+            <ul>
+                <li>✓ Custom solutions</li>
+                <li>✓ Advanced UI / UX</li>
+                <li>✓ Dedicated support</li>
+                <li>✓ Flexible projects</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section">
+<div class="container">
+
+    <div class="section-heading">
+        <span>HAVE QUESTIONS?</span>
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-box">
+
+        <div class="faq-item">
+            <div class="faq-question">
+                What is NEXORA?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                NEXORA is a fictional startup brand created to demonstrate
+                a modern technology company landing page.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                What services do you offer?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Our sample services include web development, UI/UX design,
+                AI concepts, digital marketing and cloud solutions.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                Is this website responsive?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Yes. The CSS media queries adjust the layout for
+                desktops, tablets and mobile devices.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                Can I customize this website?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Yes. You can change the name, colors, text, services,
+                prices and design to match your own startup idea.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="container" id="contact">
+<div class="newsletter">
+
+    <h2>Let's Build Something Great.</h2>
+
+    <p>Have an idea? Start your next digital journey with NEXORA.</p>
+
+    <form onsubmit="subscribe(event)">
+        <input type="email" id="email"
+        placeholder="Enter your email address" required>
+
+        <button type="submit">Join Us →</button>
+    </form>
+
+    <p id="message" style="margin-top:15px;"></p>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="logo">NEXORA.</div>
+            <p>
+                Think creatively. Build intelligently.
+                Create a better digital future.
+            </p>
+        </div>
+
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Connect</h3>
+            <ul>
+                <li>Email: hello@nexora.example</li>
+                <li>Instagram</li>
+                <li>LinkedIn</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 NEXORA. All Rights Reserved. | Designed with Creativity.
+    </div>
+
+</div>
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+});
+
+// CLOSE MOBILE MENU AFTER CLICK
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+    });
+});
+
+// FAQ ACCORDION
+
+document.querySelectorAll(".faq-question").forEach(function(question) {
+
+    question.addEventListener("click", function() {
+
+        const item = question.parentElement;
+        item.classList.toggle("active");
+
+        const symbol = question.querySelector("span");
+
+        symbol.textContent =
+        item.classList.contains("active") ? "−" : "+";
+
+    });
+
+});
+
+// NEWSLETTER DEMO
+
+function subscribe(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+
+    document.getElementById("message").textContent =
+    "Thank you! " + email + " has been entered in this demo.";
+
+    document.getElementById("email").value = "";
+}
+
+</script>
+
+</body>
+</html>
